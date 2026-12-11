@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sii_lab4.MainPage"
+             Title="ЛР4: самоорганизующаяся карта Кохонена (вариант 11)">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <!-- Параметры обучения -->
+            <Label Text="Параметры" FontSize="18" FontAttributes="Bold" />
+            <FlexLayout Wrap="Wrap" AlignItems="Center">
+                <Label Text="Нейронов:" VerticalOptions="Center" Margin="0,0,6,0" />
+                <Entry x:Name="NeuronsEntry" Text="4" WidthRequest="60" Keyboard="Numeric" Margin="0,0,18,0" />
+                <Label Text="η на 1 цикле (0.3–0.7):" VerticalOptions="Center" Margin="0,0,6,0" />
+                <Entry x:Name="EtaEntry" Text="0.5" WidthRequest="70" Margin="0,0,18,0" />
+                <Label Text="Множитель η за цикл:" VerticalOptions="Center" Margin="0,0,6,0" />
+                <Entry x:Name="DecayEntry" Text="0.9" WidthRequest="70" Margin="0,0,18,0" />
+                <Label Text="ε (останов):" VerticalOptions="Center" Margin="0,0,6,0" />
+                <Entry x:Name="EpsEntry" Text="0.001" WidthRequest="80" Margin="0,0,18,0" />
+                <Label Text="p_min (утомляемость):" VerticalOptions="Center" Margin="0,0,6,0" />
+                <Entry x:Name="PMinEntry" Text="0.5" WidthRequest="70" Margin="0,0,18,0" />
+                <Label Text="Зерно (пусто — случайно):" VerticalOptions="Center" Margin="0,0,6,0" />
+                <Entry x:Name="SeedEntry" Text="" WidthRequest="90" Keyboard="Numeric" Margin="0,0,18,0" />
+            </FlexLayout>
+
+            <!-- Шаги задания -->
+            <FlexLayout Wrap="Wrap">
+                <Button Text="1. Случайные веса" Clicked="OnRandomClicked" Margin="0,0,10,6" />
+                <Button Text="2. Обучить: «Победитель забирает всё»" Clicked="OnTrainWtaClicked" Margin="0,0,10,6" />
+                <Button Text="3. Обучить: с утомляемостью" Clicked="OnTrainFatigueClicked" Margin="0,0,10,6" />
+                <Button Text="Сравнить на 100 запусках" Clicked="OnCompareClicked" Margin="0,0,10,6" />
+            </FlexLayout>
+
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="Показывать на графиках:" VerticalOptions="Center" />
+                <Picker x:Name="ShowPicker" WidthRequest="300" SelectedIndexChanged="OnShowChanged" />
+            </HorizontalStackLayout>
+
+            <!-- Графики -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <GraphicsView x:Name="SourceView" Grid.Column="0" HeightRequest="420" />
+                <GraphicsView x:Name="NormView" Grid.Column="1" HeightRequest="420" />
+                <GraphicsView x:Name="ScaledView" Grid.Column="2" HeightRequest="420" />
+            </Grid>
+            <Label FontSize="12" TextColor="Gray"
+                   Text="Цвет точки — нейрон-победитель. Пунктир на среднем графике — начальные веса, сплошные стрелки — веса после обучения. На правом графике стрелки — масштабированные веса, крестики — центры кластеров." />
+
+            <!-- Результаты -->
+            <Label Text="Результаты" FontSize="18" FontAttributes="Bold" />
+            <Label x:Name="ResultLabel" FontFamily="Consolas" FontSize="13" />
+
+            <Label Text="Сравнение алгоритмов" FontSize="18" FontAttributes="Bold" />
+            <Label x:Name="CompareLabel" FontFamily="Consolas" FontSize="13" />
+
+            <Label Text="Журнал обучения" FontSize="18" FontAttributes="Bold" />
+            <Label x:Name="LogLabel" FontFamily="Consolas" FontSize="12" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
